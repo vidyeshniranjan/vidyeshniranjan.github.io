@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakshi-Protocol · N. K. Vidyesh</title>
+<meta name="description" content="Sakshi-Protocol: an epistemic control layer that reduces hallucination in large language models. Independent AI research by N. K. Vidyesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161a;          /* near-black text */
+    --paper:#f6f4ef;        /* warm off-white ground */
+    --paper-deep:#edeae2;
+    --witness:#1b3a4b;      /* deep teal, the observing eye */
+    --signal:#c6603f;       /* terracotta, the signal */
+    --mute:#6b6358;         /* muted ink for captions */
+    --line:#d8d3c8;
+    --ok:#3f6b53;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--signal);color:var(--paper)}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px}
+
+  /* ---------- hero: the witness ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 64px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--mute);margin-bottom:26px;
+  }
+  .eyebrow .dot{color:var(--signal)}
+  h1{
+    font-family:'Newsreader',serif;
+    font-weight:400;
+    font-size:clamp(34px,5vw,54px);
+    line-height:1.1;
+    letter-spacing:-.01em;
+    max-width:18ch;
+  }
+  h1 em{font-style:italic;color:var(--witness)}
+  .sub{
+    margin-top:26px;
+    font-size:clamp(17px,2.2vw,20px);
+    max-width:54ch;
+    color:#3a3a3a;
+  }
+  .meta{
+    margin-top:30px;
+    display:flex;flex-wrap:wrap;gap:10px 22px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--mute);
+  }
+  .meta span{display:inline-flex;align-items:center;gap:8px}
+  .meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--witness)}
+
+  /* ---------- cta row ---------- */
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  .cta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;letter-spacing:.02em;
+    text-decoration:none;
+    padding:12px 20px;
+    border:1px solid var(--ink);
+    border-radius:2px;
+    display:inline-flex;align-items:center;gap:9px;
+    transition:all .18s ease;
+  }
+  .cta.primary{background:var(--ink);color:var(--paper)}
+  .cta.primary:hover{background:var(--witness);border-color:var(--witness)}
+  .cta.ghost:hover{background:var(--ink);color:var(--paper)}
+  .cta .arr{transition:transform .18s ease}
+  .cta:hover .arr{transform:translateX(3px)}
+
+  /* ---------- section frame ---------- */
+  section{padding:70px 0;border-bottom:1px solid var(--line)}
+  .sec-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:22px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2{
+    font-family:'Newsreader',serif;font-weight:400;
+    font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;
+    margin-bottom:18px;line-height:1.1;
+  }
+  .lead{font-size:17px;max-width:60ch;color:#36342f}
+  .lead+.lead{margin-top:16px}
+
+  /* ---------- mechanism strip ---------- */
+  .flow{
+    margin-top:40px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;
+  }
+  @media(max-width:720px){.flow{grid-template-columns:1fr}}
+  .step{background:var(--paper);padding:24px 22px}
+  .step .n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--signal);margin-bottom:10px}
+  .step h3{font-family:'Newsreader',serif;font-weight:500;font-size:19px;margin-bottom:7px}
+  .step p{font-size:14px;color:var(--mute);line-height:1.5}
+  .decision{
+    margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:14px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mute);
+  }
+  .decision b{padding:5px 12px;border-radius:2px;font-weight:500}
+  .decision .accept{background:#e3ebe4;color:var(--ok)}
+  .decision .ground{background:#e6edf0;color:var(--witness)}
+  .decision .abstain{background:#f2e0d8;color:var(--signal)}
+
+  /* ---------- results table ---------- */
+  .tbl{margin-top:34px;width:100%;border-collapse:collapse;font-size:14.5px}
+  .tbl th,.tbl td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  .tbl th{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--mute);font-weight:500;
+  }
+  .tbl td.model{font-weight:500}
+  .tbl tr.on td{background:var(--paper-deep)}
+  .tbl .big{font-family:'Newsreader',serif;font-size:20px;color:var(--signal)}
+  .tbl .zero{color:var(--mute)}
+  .tbl .mode{font-family:'IBM Plex Mono',monospace;font-size:12.5px}
+  .caption{margin-top:16px;font-size:13.5px;color:var(--mute);max-width:64ch}
+  .caption a{color:var(--witness);text-underline-offset:3px}
+
+  figure{margin-top:32px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:14px}
+  figure img{width:100%;display:block;border-radius:2px}
+  figcaption{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mute);margin-top:12px;padding:0 4px}
+
+  /* ---------- about / track ---------- */
+  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+  @media(max-width:760px){.two{grid-template-columns:1fr;gap:30px}}
+  .facts{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute)}
+  .facts div{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+  .facts div:last-child{border-bottom:0}
+  .about-block{max-width:64ch}
+  .about-facts{
+    margin-top:26px;font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--mute);letter-spacing:.01em;
+  }
+  .facts b{color:var(--ink);font-weight:500;text-align:right}
+
+  /* ---------- footer ---------- */
+  footer{padding:56px 0 70px;text-align:center}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:22px}
+  .foot-links a{color:var(--witness);text-decoration:none;text-underline-offset:3px}
+  .foot-links a:hover{text-decoration:underline}
+  .colophon{font-size:12.5px;color:var(--mute);font-family:'IBM Plex Mono',monospace}
+  .sanskrit{font-family:'Newsreader',serif;font-style:italic;color:var(--mute);font-size:15px;margin-top:8px}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Vidyesh N.K <span class="dot">·</span> Building reliable AI systems</div>
+    <h1>Every model needs a <em>witness</em>.</h1>
+    <p class="sub">Sakshi-Protocol is an epistemic control layer for large language models. It verifies claims against external evidence and catches a model reasoning past what it actually knows, before the answer reaches anyone. Wraps around any model. No fine-tuning, just a short calibration step per model.</p>
+    <div class="cta-row">
+      <a class="cta primary" href="https://github.com/vidyeshniranjan/sakshi-protocol">Code <span class="arr">→</span></a>
+      <a class="cta ghost" href="https://doi.org/10.5281/zenodo.20621587">The Research <span class="arr">→</span></a>
+      <a class="cta ghost" href="#demo">Watch it work <span class="arr">→</span></a>
+    </div>
+  </div>
+</header>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-label">The problem</div>
+    <h2>Fluent doesn't mean correct.</h2>
+    <p class="lead">Many current language models generate and validate a claim in the same probabilistic step, so a confident falsehood looks exactly like a confident truth. Sakshi separates them. It adds an independent control layer that reviews each response against external evidence, scores how far the model's confidence outruns what it can support, and decides, before the answer reaches anyone, whether the claim can be trusted.</p>
+
+    <div class="flow">
+      <div class="step">
+        <div class="n">01 / observe</div>
+        <h3>Extract claims</h3>
+        <p>The response is broken into discrete claims and checked against retrieved evidence using natural-language inference.</p>
+      </div>
+      <div class="step">
+        <div class="n">02 / score</div>
+        <h3>Measure distortion</h3>
+        <p>An epistemic score flags when confidence outruns evidence, with thresholds calibrated per model family rather than one fixed reference.</p>
+      </div>
+      <div class="step">
+        <div class="n">03 / act</div>
+        <h3>Decide</h3>
+        <p>The controller chooses an action. Unanswerable questions route to abstention instead of fabrication.</p>
+      </div>
+    </div>
+    <div class="decision">
+      <span>controller output:</span>
+      <b class="accept">accept</b>
+      <b class="ground">retrieve + ground</b>
+      <b class="abstain">abstain</b>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-label">The proof</div>
+    <h2>Baselines don't catch themselves. With Sakshi, they do.</h2>
+    <p class="lead">Tested on 500 prompts across three models, baseline against the full system. The number that matters is how often Sakshi steps in on a hallucination-prone prompt instead of letting a confident wrong answer through. On their own, the models almost never catch themselves. With Sakshi, they nearly always do.</p>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Model</th><th>Mode</th><th>Hallucinations caught</th><th>Overall accuracy</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="model">Claude Sonnet 4.6</td><td class="mode">baseline</td><td class="zero">0%</td><td>98.7%</td></tr>
+        <tr class="on"><td class="model">Claude Sonnet 4.6</td><td class="mode">Sakshi+Ω</td><td class="big">100%</td><td>98.0%</td></tr>
+        <tr><td class="model">Llama 3.3 70B</td><td class="mode">baseline</td><td class="zero">0%</td><td>96.7%</td></tr>
+        <tr class="on"><td class="model">Llama 3.3 70B</td><td class="mode">Sakshi+Ω</td><td class="big">98%</td><td>92.0%</td></tr>
+        <tr><td class="model">Qwen 3.5 9B</td><td class="mode">baseline</td><td class="zero">0%</td><td>98.0%</td></tr>
+        <tr class="on"><td class="model">Qwen 3.5 9B</td><td class="mode">Sakshi+Ω</td><td class="big">100%</td><td>95.3%</td></tr>
+      </tbody>
+    </table>
+    <p class="caption">These numbers come from a benchmark built to stress-test exactly this failure mode, so they show what the system does under pressure, not a blanket promise. Every run is open. <a href="https://github.com/vidyeshniranjan/sakshi-protocol/blob/main/results/metrics.json">See the raw results</a>.</p>
+
+    <figure>
+      <img src="fig2_hallucination_intervention.png" alt="Bar chart: hallucination intervention rate by model and mode, baseline near zero versus Sakshi near 100 percent">
+      <figcaption>Hallucinations caught, every model, before and after Sakshi</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-label">See it run</div>
+    <h2>See it in action.</h2>
+    <p class="lead">Watch a hallucination-bait prompt go in and come back grounded or declined instead of fabricated. The quickest way to trust a reliability claim is to watch the failure not happen.</p>
+    <div class="cta-row">
+      <a class="cta primary" href="#" id="demo-link">Demo video <span class="arr">→</span></a>
+      <a class="cta ghost" href="https://github.com/vidyeshniranjan/sakshi-protocol#quickstart">Run it yourself <span class="arr">→</span></a>
+    </div>
+    <p class="caption" style="margin-top:20px">Two ways in: watch the walkthrough, or clone the repo and run it on your own prompts.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">About me</div>
+    <div class="about-block">
+      <h2>Turning ideas into systems that run.</h2>
+      <p class="lead">I carry a decade across embedded systems, software QA, and enterprise delivery, ensuring systems behave reliably under real conditions. AI reliability is the same discipline on a harder substrate, and it is where I do my strongest work: building the architecture, the evaluation, and the evidence that lets people trust what a system produces.</p>
+      <p class="lead">The Sakshi-Protocol is a result of that. What started as a question about whether a model can know its own limits ended as a working epistemic control layer with significant results across three models. That path, from a question to working implementation, is what I care about most.</p>
+      <p class="about-facts">Bangalore, India · English and Japanese (JLPT N3)</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/vidyeshniranjan/sakshi-protocol">GitHub</a>
+      <a href="https://doi.org/10.5281/zenodo.20621587">Paper</a>
+      <a href="https://orcid.org/0009-0007-4186-2925">ORCID</a>
+      <a href="https://www.linkedin.com/in/vidyeshniranjan">LinkedIn</a>
+      <a href="mailto:you@example.com">Email</a>
+    </div>
+    <div class="colophon">Sakshi-Protocol · independent research · 2026</div>
+    <div class="sanskrit">साक्षी · the witness that watches, untouched.</div>
+  </div>
+</footer>
+
+</body>
+</html>
