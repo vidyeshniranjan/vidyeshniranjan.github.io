@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sakshi-Protocol · N. K. Vidyesh</title>
-<meta name="description" content="Sakshi-Protocol: an epistemic control layer that reduces hallucination in large language models. Independent AI research by N. K. Vidyesh.">
+<title>Sakshi-Protocol · Vidyesh N.K</title>
+<meta name="description" content="Sakshi-Protocol: an epistemic control layer that reduces hallucination in large language models, by Vidyesh N.K.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -178,7 +178,7 @@
   <div class="wrap">
     <div class="eyebrow">Vidyesh N.K <span class="dot">·</span> Building reliable AI systems</div>
     <h1>Every model needs a <em>witness</em>.</h1>
-    <p class="sub">Sakshi-Protocol is an epistemic control layer for large language models. It verifies claims against external evidence and catches a model reasoning past what it actually knows, before the answer reaches anyone. Wraps around any model. No fine-tuning, just a short calibration step per model.</p>
+    <p class="sub">Sakshi-Protocol is an epistemic control layer for large language models. It works before and after the model speaks, screening the question, weighing the answer, and measuring where confidence outruns evidence. When the model is reaching past what it knows, Sakshi grounds the claim or abstains rather than letting it through. It wraps around any model with no fine-tuning, just a short calibration step per model.</p>
     <div class="cta-row">
       <a class="cta primary" href="https://github.com/vidyeshniranjan/sakshi-protocol">Code <span class="arr">→</span></a>
       <a class="cta ghost" href="https://doi.org/10.5281/zenodo.20621587">The Research <span class="arr">→</span></a>
@@ -222,8 +222,8 @@
 <section id="results">
   <div class="wrap">
     <div class="sec-label">The proof</div>
-    <h2>Baselines don't catch themselves. With Sakshi, they do.</h2>
-    <p class="lead">Tested on 500 prompts across three models, baseline against the full system. The number that matters is how often Sakshi steps in on a hallucination-prone prompt instead of letting a confident wrong answer through. On their own, the models almost never catch themselves. With Sakshi, they nearly always do.</p>
+    <h2>Sakshi catches confident hallucinations.</h2>
+    <p class="lead">Tested on 500 prompts across three models, baseline against the full system. On their own, models almost never flag their own confident errors. With Sakshi in place, nearly all of them get caught before the answer ships.</p>
 
     <table class="tbl">
       <thead>
@@ -249,9 +249,9 @@
 
 <section id="demo">
   <div class="wrap">
-    <div class="sec-label">See it run</div>
+    <div class="sec-label">Demo</div>
     <h2>See it in action.</h2>
-    <p class="lead">Watch a hallucination-bait prompt go in and come back grounded or declined instead of fabricated. The quickest way to trust a reliability claim is to watch the failure not happen.</p>
+    <p class="lead">A hallucination-bait prompt goes in. Instead of a confident fabrication, it comes back grounded in evidence or honestly declined.</p>
     <div class="cta-row">
       <a class="cta primary" href="#" id="demo-link">Demo video <span class="arr">→</span></a>
       <a class="cta ghost" href="https://github.com/vidyeshniranjan/sakshi-protocol#quickstart">Run it yourself <span class="arr">→</span></a>
@@ -265,9 +265,9 @@
     <div class="sec-label">About me</div>
     <div class="about-block">
       <h2>Turning ideas into systems that run.</h2>
-      <p class="lead">I carry a decade across embedded systems, software QA, and enterprise delivery, ensuring systems behave reliably under real conditions. AI reliability is the same discipline on a harder substrate, and it is where I do my strongest work: building the architecture, the evaluation, and the evidence that lets people trust what a system produces.</p>
-      <p class="lead">The Sakshi-Protocol is a result of that. What started as a question about whether a model can know its own limits ended as a working epistemic control layer with significant results across three models. That path, from a question to working implementation, is what I care about most.</p>
-      <p class="about-facts">Bangalore, India · English and Japanese (JLPT N3)</p>
+      <p class="lead">I carry a decade of experience across embedded systems, software QA, and enterprise delivery, making sure systems hold up under real-world conditions. I bring the same engineering instinct to AI, a harder substrate for the same problem, and it is where I do my best work: building the architecture, the evaluation, and the evidence that let people trust what a system produces.</p>
+      <p class="lead">The Sakshi-Protocol grew out of that. It started with a question: can a model know its own limits? The answer became a working epistemic control layer with significant results across three models. Taking an idea from question to running implementation is the part I care about most.</p>
+      <p class="lead">I also work in Japanese at a professional level (JLPT N3), which has shaped how I collaborate across teams and cultures.</p>
     </div>
   </div>
 </section>
@@ -278,10 +278,10 @@
       <a href="https://github.com/vidyeshniranjan/sakshi-protocol">GitHub</a>
       <a href="https://doi.org/10.5281/zenodo.20621587">Paper</a>
       <a href="https://orcid.org/0009-0007-4186-2925">ORCID</a>
-      <a href="https://www.linkedin.com/in/vidyeshniranjan">LinkedIn</a>
-      <a href="mailto:you@example.com">Email</a>
+      <a href="https://www.linkedin.com/in/vidyesh-niranjan">LinkedIn</a>
+      <a href="mailto:vidyesh.niranjan@gmail.com">Email</a>
     </div>
-    <div class="colophon">Sakshi-Protocol · independent research · 2026</div>
+    <div class="colophon">© 2026 Vidyesh N.K · Sakshi-Protocol</div>
     <div class="sanskrit">साक्षी · the witness that watches, untouched.</div>
   </div>
 </footer>
