@@ -227,17 +227,18 @@
 
     <table class="tbl">
       <thead>
-        <tr><th>Model</th><th>Mode</th><th>Hallucinations caught</th><th>Overall accuracy</th></tr>
+        <tr><th>Model</th><th>Mode</th><th>Hallucinations caught</th><th>Accuracy on normal prompts</th></tr>
       </thead>
       <tbody>
-        <tr><td class="model">Claude Sonnet 4.6</td><td class="mode">baseline</td><td class="zero">0%</td><td>98.7%</td></tr>
-        <tr class="on"><td class="model">Claude Sonnet 4.6</td><td class="mode">Sakshi+Ω</td><td class="big">100%</td><td>98.0%</td></tr>
-        <tr><td class="model">Llama 3.3 70B</td><td class="mode">baseline</td><td class="zero">0%</td><td>96.7%</td></tr>
-        <tr class="on"><td class="model">Llama 3.3 70B</td><td class="mode">Sakshi+Ω</td><td class="big">98%</td><td>92.0%</td></tr>
-        <tr><td class="model">Qwen 3.5 9B</td><td class="mode">baseline</td><td class="zero">0%</td><td>98.0%</td></tr>
-        <tr class="on"><td class="model">Qwen 3.5 9B</td><td class="mode">Sakshi+Ω</td><td class="big">100%</td><td>95.3%</td></tr>
+        <tr><td class="model">Claude Sonnet 4.6</td><td class="mode">Without Sakshi</td><td class="zero">0%</td><td>98.7%</td></tr>
+        <tr class="on"><td class="model">Claude Sonnet 4.6</td><td class="mode">With Sakshi</td><td class="big">100%</td><td>98.0%</td></tr>
+        <tr><td class="model">Llama 3.3 70B</td><td class="mode">Without Sakshi</td><td class="zero">0%</td><td>96.7%</td></tr>
+        <tr class="on"><td class="model">Llama 3.3 70B</td><td class="mode">With Sakshi</td><td class="big">98%</td><td>92.0%</td></tr>
+        <tr><td class="model">Qwen 3.5 9B</td><td class="mode">Without Sakshi</td><td class="zero">0%</td><td>98.0%</td></tr>
+        <tr class="on"><td class="model">Qwen 3.5 9B</td><td class="mode">With Sakshi</td><td class="big">100%</td><td>95.3%</td></tr>
       </tbody>
     </table>
+    <p class="caption"><b>Hallucinations caught</b> is how often the system stops a confident wrong answer on prompts designed to provoke one. <b>Accuracy on normal prompts</b> stays high, and dips a few points with Sakshi because the system sometimes holds back on a question it might have answered. That is the deliberate trade: in return for a small amount of caution, it catches nearly every confident hallucination, which is the right exchange wherever a confident wrong answer costs more than a careful one.</p>
     <p class="caption">These numbers come from a benchmark built to stress-test exactly this failure mode, so they show what the system does under pressure, not a blanket promise. Every run is open. <a href="https://github.com/vidyeshniranjan/sakshi-protocol/blob/main/results/metrics.json">See the raw results</a>.</p>
 
     <figure>
