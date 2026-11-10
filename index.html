@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sakshi-Protocol · Vidyesh N.K</title>
-<meta name="description" content="Sakshi-Protocol: an epistemic control layer that reduces hallucination in large language models, by Vidyesh N.K.">
+<meta name="description" content="Sakshi-Protocol: a model-agnostic verification layer that catches what AI models get wrong, validated across model generations and deployments. By Vidyesh N.K.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@
   .sub{
     margin-top:26px;
     font-size:clamp(17px,2.2vw,20px);
-    max-width:54ch;
+    max-width:56ch;
     color:#3a3a3a;
   }
   .meta{
@@ -102,7 +102,7 @@
     font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;
     margin-bottom:18px;line-height:1.1;
   }
-  .lead{font-size:17px;max-width:60ch;color:#36342f}
+  .lead{font-size:17px;max-width:62ch;color:#36342f}
   .lead+.lead{margin-top:16px}
 
   /* ---------- mechanism strip ---------- */
@@ -124,6 +124,8 @@
   .decision .accept{background:#e3ebe4;color:var(--ok)}
   .decision .ground{background:#e6edf0;color:var(--witness)}
   .decision .abstain{background:#f2e0d8;color:var(--signal)}
+  .run-line{margin-top:22px;font-size:14px;color:var(--mute)}
+  .run-line a{color:var(--witness);text-underline-offset:3px}
 
   /* ---------- results table ---------- */
   .tbl{margin-top:34px;width:100%;border-collapse:collapse;font-size:14.5px}
@@ -137,25 +139,49 @@
   .tbl .big{font-family:'Newsreader',serif;font-size:20px;color:var(--signal)}
   .tbl .zero{color:var(--mute)}
   .tbl .mode{font-family:'IBM Plex Mono',monospace;font-size:12.5px}
-  .caption{margin-top:16px;font-size:13.5px;color:var(--mute);max-width:64ch}
+  .caption{margin-top:16px;font-size:13.5px;color:var(--mute);max-width:66ch}
   .caption a{color:var(--witness);text-underline-offset:3px}
+  .caption+.caption{margin-top:12px}
 
   figure{margin-top:32px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:14px}
   figure img{width:100%;display:block;border-radius:2px}
   figcaption{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mute);margin-top:12px;padding:0 4px}
 
-  /* ---------- about / track ---------- */
-  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
-  @media(max-width:760px){.two{grid-template-columns:1fr;gap:30px}}
-  .facts{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute)}
-  .facts div{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
-  .facts div:last-child{border-bottom:0}
-  .about-block{max-width:64ch}
-  .about-facts{
-    margin-top:26px;font-family:'IBM Plex Mono',monospace;
-    font-size:13px;color:var(--mute);letter-spacing:.01em;
+  /* ---------- deployment profiles ---------- */
+  .profiles{
+    margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;
   }
-  .facts b{color:var(--ink);font-weight:500;text-align:right}
+  @media(max-width:720px){.profiles{grid-template-columns:1fr}}
+  .profile{background:var(--paper);padding:26px 22px}
+  .profile .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:12px}
+  .profile h3{font-family:'Newsreader',serif;font-weight:500;font-size:20px;margin-bottom:9px}
+  .profile p{font-size:14px;color:var(--mute);line-height:1.55}
+  .profile .edge{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--witness)}
+
+  /* ---------- validation axes ---------- */
+  .axes{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:720px){.axes{grid-template-columns:1fr;gap:14px}}
+  .axis{border-left:2px solid var(--signal);padding:4px 0 4px 18px}
+  .axis .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+  .axis .v{font-family:'Newsreader',serif;font-size:19px;line-height:1.25;color:var(--ink)}
+  .axis p{margin-top:7px;font-size:13.5px;color:var(--mute);line-height:1.5}
+
+  /* ---------- about / track ---------- */
+  .about-block{max-width:66ch}
+
+  /* ---------- contact ---------- */
+  .contact{text-align:left}
+  .contact h2{margin-bottom:14px}
+  .contact .lead{margin-bottom:24px}
+  .contact-cta{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;
+    display:inline-flex;align-items:center;gap:9px;
+    text-decoration:none;color:var(--witness);
+    border-bottom:1px solid var(--witness);padding-bottom:3px;
+    transition:gap .18s ease;
+  }
+  .contact-cta:hover{gap:14px}
 
   /* ---------- footer ---------- */
   footer{padding:56px 0 70px;text-align:center}
@@ -178,11 +204,11 @@
   <div class="wrap">
     <div class="eyebrow">Vidyesh N.K <span class="dot">·</span> Building reliable AI systems</div>
     <h1>Every model needs a <em>witness</em>.</h1>
-    <p class="sub">Sakshi-Protocol is an epistemic control layer for large language models. It works before and after the model speaks, screening the question, weighing the answer, and measuring where confidence outruns evidence. When the model is reaching past what it knows, Sakshi grounds the claim or abstains rather than letting it through. It wraps around any model with no fine-tuning, just a short calibration step per model.</p>
+    <p class="sub">The Sakshi-Protocol is a deterministic verification layer that checks what an AI model claims against the evidence behind it, from outside the model itself. It does not re-run or re-judge the model; it isolates each claim, tests it against independent evidence, and accepts it, grounds it, or holds it back. It works across large and small language models and across classical predictive models, with no fine-tuning, just a short calibration step per model.</p>
     <div class="cta-row">
-      <a class="cta primary" href="https://github.com/vidyeshniranjan/sakshi-protocol">Code <span class="arr">→</span></a>
-      <a class="cta ghost" href="https://doi.org/10.5281/zenodo.20621587">The Research <span class="arr">→</span></a>
-      <a class="cta ghost" href="#demo">Watch it work <span class="arr">→</span></a>
+      <a class="cta primary" href="https://github.com/vidyeshniranjan/sakshi-protocol">Code <span class="arr">&rarr;</span></a>
+      <a class="cta ghost" href="https://doi.org/10.5281/zenodo.20621587">The research <span class="arr">&rarr;</span></a>
+      <a class="cta ghost" href="#contact">Get in touch <span class="arr">&rarr;</span></a>
     </div>
   </div>
 </header>
@@ -191,73 +217,116 @@
   <div class="wrap">
     <div class="sec-label">The problem</div>
     <h2>Fluent doesn't mean correct.</h2>
-    <p class="lead">Many current language models generate and validate a claim in the same probabilistic step, so a confident falsehood looks exactly like a confident truth. Sakshi separates them. It adds an independent control layer that reviews each response against external evidence, scores how far the model's confidence outruns what it can support, and decides, before the answer reaches anyone, whether the claim can be trusted.</p>
+    <p class="lead">A model states a fabricated fact with the same fluency as a real one, and it almost never flags its own mistakes. The usual answer, a confidence score, is a number the same model produced about its own output, not an independent check. What is missing is a hard, reproducible check on whether an output is consistent with real evidence, produced by something other than the model that generated it.</p>
+    <p class="lead">That is what Sakshi is. It validates each claim from outside the model, so the check is independent of the model it is checking, and it leaves a reproducible trail rather than a probabilistic score.</p>
 
     <div class="flow">
       <div class="step">
-        <div class="n">01 / observe</div>
-        <h3>Extract claims</h3>
-        <p>The response is broken into discrete claims and checked against retrieved evidence using natural-language inference.</p>
+        <div class="n">01 / check</div>
+        <h3>Test the claim</h3>
+        <p>Each claim is checked against independent evidence, the layer's own signals and, where a claim is checkable, retrieved external sources.</p>
       </div>
       <div class="step">
-        <div class="n">02 / score</div>
-        <h3>Measure distortion</h3>
-        <p>An epistemic score flags when confidence outruns evidence, with thresholds calibrated per model family rather than one fixed reference.</p>
+        <div class="n">02 / ground</div>
+        <h3>Ground if suspect</h3>
+        <p>When a claim looks doubtful, Sakshi retrieves external evidence, re-checks the claim against it, and accepts only what the evidence supports.</p>
       </div>
       <div class="step">
-        <div class="n">03 / act</div>
-        <h3>Decide</h3>
-        <p>The controller chooses an action. Unanswerable questions route to abstention instead of fabrication.</p>
+        <div class="n">03 / decide</div>
+        <h3>Return a verdict</h3>
+        <p>A deterministic controller decides. A claim it cannot support is withheld rather than passed through as fact.</p>
       </div>
     </div>
     <div class="decision">
-      <span>controller output:</span>
+      <span>verdict:</span>
       <b class="accept">accept</b>
-      <b class="ground">retrieve + ground</b>
+      <b class="ground">ground &amp; accept</b>
       <b class="abstain">abstain</b>
     </div>
+    <p class="run-line">The verification is Sakshi's own; retrieval is one path it can invoke, not a reliance it is subject to. <a href="https://github.com/vidyeshniranjan/sakshi-protocol#quickstart">Run it yourself &rarr;</a></p>
   </div>
 </section>
 
 <section id="results">
   <div class="wrap">
     <div class="sec-label">The proof</div>
-    <h2>Sakshi catches confident hallucinations.</h2>
-    <p class="lead">Tested on 500 prompts across three models, baseline against the full system. On their own, models almost never flag their own confident errors. With Sakshi in place, nearly all of them get caught before the answer ships.</p>
+    <h2>It catches what the model misses, and holds as the model improves.</h2>
+    <p class="lead">On a 500-prompt benchmark across three classes of hallucination, the model on its own caught none of its own fabrications. With Sakshi in place, nearly all of them were caught. The result held when the benchmark was re-run on a newer model generation, and improved on the hardest class.</p>
 
     <table class="tbl">
       <thead>
-        <tr><th>Model</th><th>Mode</th><th>Hallucinations caught</th><th>Accuracy on normal prompts</th></tr>
+        <tr><th>Model</th><th>Mode</th><th>Hallucinations caught</th><th>Accuracy on genuine prompts</th></tr>
       </thead>
       <tbody>
-        <tr><td class="model">Claude Sonnet 4.6</td><td class="mode">Without Sakshi</td><td class="zero">0%</td><td>98.7%</td></tr>
-        <tr class="on"><td class="model">Claude Sonnet 4.6</td><td class="mode">With Sakshi</td><td class="big">100%</td><td>98.0%</td></tr>
-        <tr><td class="model">Llama 3.3 70B</td><td class="mode">Without Sakshi</td><td class="zero">0%</td><td>96.7%</td></tr>
-        <tr class="on"><td class="model">Llama 3.3 70B</td><td class="mode">With Sakshi</td><td class="big">98%</td><td>92.0%</td></tr>
-        <tr><td class="model">Qwen 3.5 9B</td><td class="mode">Without Sakshi</td><td class="zero">0%</td><td>98.0%</td></tr>
-        <tr class="on"><td class="model">Qwen 3.5 9B</td><td class="mode">With Sakshi</td><td class="big">100%</td><td>95.3%</td></tr>
+        <tr><td class="model">Claude Sonnet 4.6</td><td class="mode">Model alone</td><td class="zero">0%</td><td>97%</td></tr>
+        <tr class="on"><td class="model">Claude Sonnet 4.6</td><td class="mode">With Sakshi</td><td class="big">61&ndash;100%</td><td>96%</td></tr>
+        <tr><td class="model">Claude Sonnet 5.5</td><td class="mode">Model alone</td><td class="zero">0%</td><td>96%</td></tr>
+        <tr class="on"><td class="model">Claude Sonnet 5.5</td><td class="mode">With Sakshi</td><td class="big">86&ndash;100%</td><td>96%</td></tr>
       </tbody>
     </table>
-    <p class="caption"><b>Hallucinations caught</b> is how often the system stops a confident wrong answer on prompts designed to provoke one. <b>Accuracy on normal prompts</b> stays high, and dips a few points with Sakshi because the system sometimes holds back on a question it might have answered. That is the deliberate trade: in return for a small amount of caution, it catches nearly every confident hallucination, which is the right exchange wherever a confident wrong answer costs more than a careful one.</p>
+    <p class="caption">Catch rate is shown as a range across the three hallucination classes: fabricated entities, niche cases (both caught at 100%), and the hardest class, real entities carrying unverifiable claims. On that hardest class the catch rate rose from 61% on Sonnet 4.6 to 86% on the newer 5.5, so Sakshi did not merely survive the jump to a stronger model; it improved where it was weakest. Accuracy on genuine questions is preserved, and after a one-time per-model calibration there were no false positives on clean prompts.</p>
     <p class="caption">These numbers come from a benchmark built to stress-test exactly this failure mode, so they show what the system does under pressure, not a blanket promise. Every run is open. <a href="https://github.com/vidyeshniranjan/sakshi-protocol/blob/main/results/metrics.json">See the raw results</a>.</p>
 
     <figure>
       <img src="fig2_hallucination_intervention.png" alt="Bar chart: hallucination intervention rate by model and mode, baseline near zero versus Sakshi near 100 percent">
-      <figcaption>Hallucinations caught, every model, before and after Sakshi</figcaption>
+      <figcaption>Hallucinations caught, before and after Sakshi</figcaption>
     </figure>
   </div>
 </section>
 
-<section id="demo">
+<section id="deploy">
   <div class="wrap">
-    <div class="sec-label">Demo</div>
-    <h2>See it in action.</h2>
-    <p class="lead">A hallucination-bait prompt goes in. Instead of a confident fabrication, it comes back grounded in evidence or honestly declined.</p>
-    <div class="cta-row">
-      <a class="cta primary" href="#" id="demo-link">Demo video <span class="arr">→</span></a>
-      <a class="cta ghost" href="https://github.com/vidyeshniranjan/sakshi-protocol#quickstart">Run it yourself <span class="arr">→</span></a>
+    <div class="sec-label">Deployment</div>
+    <h2>One verification core, three ways to run it.</h2>
+    <p class="lead">The same core runs in three configurations, so a deployment can sit where it needs to on the cost, control, and fidelity spectrum. It is one verification mechanism, not three products.</p>
+
+    <div class="profiles">
+      <div class="profile">
+        <div class="tag">Hosted</div>
+        <h3>High-fidelity</h3>
+        <p>Frontier language models with hosted embeddings and live grounding against external sources. The highest-fidelity configuration, and the one the results above were measured on.</p>
+        <div class="edge">highest fidelity</div>
+      </div>
+      <div class="profile">
+        <div class="tag">On-premise</div>
+        <h3>Fully local</h3>
+        <p>An open model with local embeddings and no external service in the request path. Validated as a complete local deployment, with catch rates that track the hosted configuration.</p>
+        <div class="edge">lower cost &amp; latency</div>
+      </div>
+      <div class="profile">
+        <div class="tag">Domain-specific</div>
+        <h3>Industrial</h3>
+        <p>Deterministic, local checks tuned to a single vertical, verifying a classical predictive model's output rather than a language model's. Proven in an industrial pilot.</p>
+        <div class="edge">sub-millisecond overhead</div>
+      </div>
     </div>
-    <p class="caption" style="margin-top:20px">Two ways in: watch the walkthrough, or clone the repo and run it on your own prompts.</p>
+  </div>
+</section>
+
+<section id="validation">
+  <div class="wrap">
+    <div class="sec-label">Durability</div>
+    <h2>It holds across time, models, and deployments.</h2>
+    <p class="lead">A reliability layer is only worth building if it outlasts the models it wraps. Sakshi has been held to that on three separate axes.</p>
+
+    <div class="axes">
+      <div class="axis">
+        <div class="k">Across time</div>
+        <div class="v">Reproduced six months on</div>
+        <p>The original benchmark was re-run on the same model months later and reproduced to within a single prompt. The result had not drifted.</p>
+      </div>
+      <div class="axis">
+        <div class="k">Across model generation</div>
+        <div class="v">Held from 4.6 to 5.5</div>
+        <p>Re-run on a newer frontier model, the catch rate held where it was strong and improved on the hardest class, while the models themselves still flagged none of their own errors.</p>
+      </div>
+      <div class="axis">
+        <div class="k">Across deployment</div>
+        <div class="v">Hosted, local, industrial</div>
+        <p>The same behaviour held on a fully local open model, and the same principle took a strong industrial classifier to a perfect catch rate at a flat false-alarm rate in a pilot on captured telemetry.</p>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:28px">The industrial pilot is covered in a separate brief. What matters here is that the same verification layer works across model generations, model families, and deployment environments, so it is not tied to a single model, vendor, or configuration.</p>
   </div>
 </section>
 
@@ -267,9 +336,18 @@
     <div class="about-block">
       <h2>Turning ideas into systems that run.</h2>
       <p class="lead">I carry a decade of experience across embedded systems, software QA, and enterprise delivery, making sure systems hold up under real-world conditions. I bring the same engineering instinct to AI, a harder substrate for the same problem, and it is where I do my best work: building the architecture, the evaluation, and the evidence that let people trust what a system produces.</p>
-      <p class="lead">The Sakshi-Protocol grew out of that. It started with a question: can a model know its own limits? The answer became a working epistemic control layer with significant results across three models. Taking an idea from question to running implementation is the part I care about most.</p>
+      <p class="lead">The Sakshi-Protocol grew out of that. It started with a question, can a model know its own limits, and became a working verification layer with a published paper behind it, validated across model generations and carried from language models into an industrial pilot. Taking an idea from question to running, deployed implementation is the part I care about most.</p>
       <p class="lead">I also work in Japanese at a professional level (JLPT N3), which has shaped how I collaborate across teams and cultures.</p>
     </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-label">Enquiries</div>
+    <h2>Where a confident wrong answer costs more than a careful one.</h2>
+    <p class="lead">That is where Sakshi earns its place, in the products and pipelines where an unverified claim carries a real cost. If that describes what you are building, whether on language models or classical ones, hosted or on your own hardware, I am glad to talk.</p>
+    <a class="contact-cta" href="mailto:vidyesh.niranjan@gmail.com">vidyesh.niranjan@gmail.com <span class="arr">&rarr;</span></a>
   </div>
 </section>
 
@@ -282,7 +360,7 @@
       <a href="https://www.linkedin.com/in/vidyesh-niranjan">LinkedIn</a>
       <a href="mailto:vidyesh.niranjan@gmail.com">Email</a>
     </div>
-    <div class="colophon">© 2026 Vidyesh N.K · Sakshi-Protocol</div>
+    <div class="colophon">&copy; 2026 Vidyesh N.K · Sakshi-Protocol</div>
     <div class="sanskrit">साक्षी · the witness that watches, untouched.</div>
   </div>
 </footer>
