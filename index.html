@@ -3,389 +3,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sakshi · Trusted plant data and verified AI · Vidyesh N.K</title>
-<meta name="description" content="Sakshi tells a plant which of its data it can trust before anyone acts on it. Sakshi Assurance checks readings, alarms and AI answers; Sakshi Prognostics forecasts only when the evidence supports it.">
+<title>Vidyesh N.K · Sakshi, verification for plant data and industrial AI</title>
+<meta name="description" content="Vidyesh N.K builds Sakshi, a verification engine that checks plant readings, alarms and AI answers against evidence before anyone acts on them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@85..100,400..700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --night:#071113; --night-2:#0c1c1f; --card:#0e2a2f; --edge:#1e535c;
-    --teal:#00c2a8; --teal-ink:#007f6e; --amber:#e8954a;
-    --ink:#0f1c1f; --body:#33454a; --mute:#5f7378; --paper:#ffffff; --paper-2:#f3f7f6; --line:#dbe5e3;
-    --on-dark:#eef6f5; --on-dark-mute:#a9c3c8;
+    --mist:#edf0f3; --sheet:#f8f9fb; --ink:#17212b; --slate:#566271; --rule:#cdd4db;
+    --trace:#b7791f; --steady:#7b8794; --held:#0e7a6e;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{overflow-x:hidden;font-family:'DM Sans',system-ui,sans-serif;color:var(--body);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{background:var(--mist);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--ink)}
+  a:focus-visible{outline:2px solid var(--held);outline-offset:3px;border-radius:2px}
   img{max-width:100%;display:block}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
-  .mono{font-family:'IBM Plex Mono',monospace}
-  h1,h2,h3{color:var(--ink);font-weight:700;letter-spacing:-.015em;line-height:1.15}
-  h2{font-size:clamp(28px,3.4vw,40px);max-width:24ch}
-  h3{font-size:20px}
-  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:14px}
-  .lead{font-size:18px;max-width:62ch;margin-top:16px}
-  section{padding:96px 0;border-bottom:1px solid var(--line)}
-  .muted-bg{background:var(--paper-2)}
-  .note{font-size:13px;color:var(--mute);margin-top:22px;max-width:90ch}
+  .page{max-width:1120px;margin:0 auto;padding:0 32px}
 
-  /* nav */
-  nav{position:sticky;top:0;z-index:20;background:rgba(7,17,19,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;color:var(--on-dark);text-decoration:none;font-weight:700;font-size:18px}
-  .brand .glyph{width:26px;height:26px;border:2px solid var(--teal);border-radius:50%;display:grid;place-items:center}
-  .brand .glyph::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
-  .brand small{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:11px;color:var(--on-dark-mute);letter-spacing:.12em}
-  .links{display:flex;gap:26px;font-size:14.5px}
-  .links a{color:var(--on-dark-mute);text-decoration:none}
-  .links a:hover{color:var(--on-dark)}
-  .links a.cta-small{color:var(--night);background:var(--teal);padding:8px 14px;border-radius:6px;font-weight:600}
-  @media(max-width:860px){.links a:not(.cta-small){display:none}}
+  header.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;gap:24px;flex-wrap:wrap}
+  .name{font-weight:650;font-size:17px;text-decoration:none;letter-spacing:-.005em}
+  .menu{display:flex;gap:26px;font-size:15.5px;color:var(--slate);flex-wrap:wrap}
+  .menu a{text-decoration:none}
+  .menu a:hover{color:var(--ink)}
 
-  /* hero */
-  .hero{background:var(--night) url('assets/hero.jpg') center/cover no-repeat;color:var(--on-dark);padding:120px 0 104px;border-bottom:none}
-  .hero .eyebrow{color:var(--teal)}
-  .hero h1{color:#fff;font-size:clamp(38px,5.6vw,64px);max-width:16ch}
-  .hero h1 span{color:var(--teal)}
-  .hero .lead{color:var(--on-dark);font-size:clamp(17px,2vw,20px);opacity:.92}
-  .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-  .btn{display:inline-block;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
-  .btn.primary{background:var(--teal);color:var(--night)}
-  .btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
-  .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:44px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--on-dark-mute)}
-  .facts span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:9px;vertical-align:middle}
+  .intro{padding:72px 0 40px}
+  h1{font-stretch:88%;font-weight:620;font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+  .intro p{max-width:58ch;margin-top:26px;font-size:clamp(18px,1.6vw,20.5px);color:#2c3a47}
+  .intro .actions{margin-top:30px;display:flex;gap:22px;flex-wrap:wrap;font-weight:550}
+  .button{background:var(--ink);color:var(--sheet);text-decoration:none;padding:12px 20px;border-radius:4px}
+  .button:hover{background:#26343f}
 
-  /* grids and cards */
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px}
-  @media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
-  .muted-bg .card{background:#fff}
-  .card .num{font-family:'IBM Plex Mono',monospace;color:var(--teal-ink);font-size:13px;letter-spacing:.1em}
-  .card h3{margin:10px 0 8px}
-  .stat{font-size:42px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-top:18px;line-height:1}
-  .stat.teal{color:var(--teal-ink)}
-  .cap{font-size:14px;color:var(--mute);margin-top:8px}
-  .chain{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:var(--ink)}
-  .chain b{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:6px;font-weight:500}
-  .chain i{color:var(--teal-ink);font-style:normal}
+  /* the trace: the one memorable thing */
+  figure.trace{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:28px 28px 22px;margin-top:40px}
+  .trace .plot{overflow-x:auto}
+  .trace svg{width:100%;min-width:620px;height:auto;display:block;overflow:visible}
+  .trace .grid line{stroke:var(--rule);stroke-width:1}
+  .trace .axis{font-size:12.5px;fill:var(--slate)}
+  .trace .current{fill:#dfe4ea}
+  .trace .steady{fill:none;stroke:var(--steady);stroke-width:2}
+  .trace .faulty{fill:none;stroke:var(--trace);stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.4s .3s ease-out forwards}
+  .trace .verdict{opacity:0;animation:appear .5s 2.4s ease-out forwards}
+  .trace .verdict line{stroke:var(--held);stroke-width:1.5}
+  .trace .verdict circle{fill:var(--sheet);stroke:var(--held);stroke-width:2.5}
+  .trace .verdict text{fill:var(--held);font-weight:650;font-size:14px}
+  .trace .verdict .small{fill:var(--ink);font-weight:450;font-size:13px}
+  .trace .tripline{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4}
+  .trace .tripline-label{font-size:12.5px;fill:var(--ink)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes appear{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.trace .faulty{animation:none;stroke-dashoffset:0}.trace .verdict{animation:none;opacity:1}}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--slate);margin-top:14px}
+  .legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:8px;background:var(--steady)}
+  .legend .k-fault::before{background:var(--trace)}
+  .legend .k-current::before{height:10px;background:#dfe4ea}
+  figcaption{font-size:15px;color:#2c3a47;margin-top:16px;max-width:86ch}
 
-  /* product */
-  .cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
-  @media(max-width:860px){.cap-grid{grid-template-columns:1fr}}
-  .cap-card{border-radius:14px;padding:32px;background:var(--night-2);color:var(--on-dark)}
-  .cap-card h3{color:#fff;font-size:24px}
-  .cap-card .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--teal)}
-  .cap-card p{color:var(--on-dark-mute);margin-top:10px}
-  .cap-card ul{margin-top:16px;padding-left:18px;color:var(--on-dark)}
-  .cap-card li{margin:6px 0}
-  .addon{margin-top:22px;border:1px dashed var(--edge);background:#fff;border-radius:14px;padding:24px 28px;display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
-  .addon .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--teal-ink)}
-  .addon h3{margin-top:6px}
-  .addon p{max-width:70ch;margin-top:6px}
+  /* sections: a quiet left rail, content on the right */
+  section{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:72px 0;border-top:1px solid var(--rule)}
+  @media (max-width:820px){section{grid-template-columns:1fr;gap:14px;padding:56px 0}}
+  section > h2{font-size:15.5px;font-weight:600;color:var(--slate);letter-spacing:0;padding-top:8px}
+  .body{max-width:66ch}
+  .body h3{font-stretch:90%;font-size:clamp(26px,3vw,34px);font-weight:620;line-height:1.15;letter-spacing:-.015em;margin-bottom:18px}
+  .body p + p{margin-top:16px}
+  .body .wide{max-width:none}
 
-  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-  @media(max-width:860px){.shots{grid-template-columns:1fr}}
-  .shot figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 30px -18px rgba(7,17,19,.35)}
-  .shot h3{font-size:17px;margin-top:16px}
-  .shot p{font-size:14.5px;margin-top:6px}
+  dl.parts{margin-top:30px;display:grid;grid-template-columns:200px 1fr;gap:18px 28px}
+  @media (max-width:560px){dl.parts{grid-template-columns:1fr;gap:4px}dl.parts dd{margin-bottom:14px}}
+  dl.parts dt{font-weight:650}
+  dl.parts dd{color:#2c3a47}
 
-  /* how it works */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;counter-reset:s}
-  @media(max-width:860px){.steps{grid-template-columns:1fr}}
-  .step{border-top:2px solid var(--teal);padding-top:18px}
-  .step h3{font-size:19px}
-  .step p{margin-top:8px}
-  .deploy{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
-  @media(max-width:860px){.deploy{grid-template-columns:1fr}}
-  .deploy .card h3{font-size:17px;margin:0 0 6px}
+  figure.screen{margin-top:34px}
+  figure.screen img{border:1px solid var(--rule);border-radius:6px;background:#fff}
+  figure.screen figcaption{font-size:14px;color:var(--slate)}
 
-  /* proof */
-  .case{background:var(--night);color:var(--on-dark);border-radius:16px;padding:40px;margin-top:44px}
-  .case .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--teal)}
-  .case h3{color:#fff;font-size:26px;margin-top:8px}
-  .case .sub{color:var(--on-dark-mute);margin-top:6px}
-  .rows{margin-top:28px;display:grid;gap:14px}
-  .row{display:grid;grid-template-columns:170px 1fr 1.25fr;gap:18px;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:20px 22px;align-items:center}
-  @media(max-width:860px){.row{grid-template-columns:1fr}}
-  .row .k{font-weight:700;color:#fff}
-  .row .k small{display:block;font-family:'IBM Plex Mono',monospace;color:var(--teal);font-weight:400;font-size:12px}
-  .row .faced{color:var(--on-dark-mute);font-size:15px}
-  .row .result{display:flex;gap:16px;align-items:center}
-  .row .big{font-size:30px;font-weight:700;color:var(--teal);white-space:nowrap}
-  @media(max-width:860px){.row .result{flex-direction:column;align-items:flex-start;gap:4px}.case{padding:26px}.brand small{display:none}}
-  .row .result span{font-size:15px}
-  .case .note{color:var(--on-dark-mute)}
-  .more{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
-  @media(max-width:860px){.more{grid-template-columns:1fr}}
-  .more .card .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--teal-ink)}
-  .more .card .tag.amber{color:#b5651d}
-  .more .card ul{margin-top:12px;padding-left:18px}
-  .more .card li{margin:5px 0}
+  .figures{margin-top:28px;border-top:1px solid var(--rule)}
+  .figures div{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+  @media (max-width:560px){.figures div{grid-template-columns:1fr;gap:2px}}
+  .figures b{font-stretch:88%;font-size:30px;font-weight:620;letter-spacing:-.02em;line-height:1}
+  .fine{font-size:14px;color:var(--slate);margin-top:18px}
+  .also{margin-top:36px}
+  .also p{margin-top:10px}
 
-  /* journey */
-  .timeline{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
-  .timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
-  @media(max-width:860px){.timeline{grid-template-columns:1fr;gap:26px}.timeline::before{display:none}}
-  .tl{position:relative;padding-right:18px}
-  .tl::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--teal);margin-bottom:16px;position:relative}
-  .tl.now::before{background:var(--teal)}
-  .tl .when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mute);letter-spacing:.08em}
-  .tl h3{font-size:17px;margin:4px 0 6px}
-  .tl p{font-size:14.5px}
+  ol.path{list-style:none;margin-top:6px}
+  ol.path li{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:14px 0;border-bottom:1px solid var(--rule)}
+  ol.path li:first-child{border-top:1px solid var(--rule)}
+  ol.path time{color:var(--slate);font-size:15px}
+  @media (max-width:560px){ol.path li{grid-template-columns:1fr;gap:2px}}
 
-  /* research */
-  table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
-  th{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--mute);font-weight:500;background:var(--paper-2)}
-  td.good{color:var(--teal-ink);font-weight:600}
-  .research-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
-  .research-grid > *{min-width:0}
-  @media(max-width:860px){.research-grid{grid-template-columns:1fr}}
-  .links-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-  .links-row a{border:1px solid var(--line);padding:9px 14px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;background:#fff}
-  .links-row a:hover{border-color:var(--teal-ink)}
+  table{border-collapse:collapse;margin-top:22px;font-size:15.5px;width:100%;max-width:620px}
+  th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+  th{font-weight:600;color:var(--slate);font-size:14px}
+  td.num,th.num{text-align:right}
+  .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font-weight:550}
 
-  /* about */
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-  @media(max-width:860px){.about{grid-template-columns:1fr}}
-  .about p{margin-top:14px}
-  .creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .creds span{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
-
-  /* contact */
-  .contact{background:var(--night);color:var(--on-dark);border-bottom:none}
-  .contact h2{color:#fff}
-  .contact .lead{color:var(--on-dark-mute)}
-  .contact .eyebrow{color:var(--teal)}
-  .first-step{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:860px){.first-step{grid-template-columns:1fr}}
-  .first-step div{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:22px}
-  .first-step b{display:block;color:var(--teal);font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:6px}
-  footer{background:var(--night);color:var(--on-dark-mute);font-size:13px;padding:28px 0;border-top:1px solid rgba(255,255,255,.08)}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  footer a{color:var(--on-dark-mute);text-decoration:none;margin-left:18px}
-  footer a:hover{color:#fff}
+  .contact-line{font-stretch:88%;font-size:clamp(26px,3.6vw,40px);font-weight:620;letter-spacing:-.02em;margin:10px 0 6px;display:inline-block}
+  footer{border-top:1px solid var(--rule);padding:26px 0 40px;font-size:14px;color:var(--slate);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer nav{display:flex;gap:20px}
 </style>
 </head>
 <body>
+<div class="page">
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="glyph"></span>Sakshi <small>BY VIDYESH N.K</small></a>
-    <div class="links">
-      <a href="#problem">Problem</a>
-      <a href="#product">Product</a>
-      <a href="#proof">Proof</a>
-      <a href="#journey">Journey</a>
-      <a href="#research">Research</a>
-      <a href="#about">About</a>
-      <a class="cta-small" href="#contact">Talk to us</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Sakshi Industrial</p>
-    <h1>Know which plant data you can <span>trust</span>, before anyone acts on it.</h1>
-    <p class="lead">Sakshi checks every sensor reading, alarm and AI answer against the plant's own physics and its other instruments. It flags faulty measurements with the reason, never dismisses a reading that could be real, and forecasts wear and failure only when the evidence supports it.</p>
-    <div class="btns">
-      <a class="btn primary" href="#contact">See it on your own data</a>
-      <a class="btn ghost" href="#proof">Read the case study</a>
-    </div>
-    <div class="facts"><span>Read only</span><span>Runs on premise</span><span>Alongside or instead of existing analytics</span><span>Every verdict with its evidence</span></div>
-  </div>
+<header class="top">
+  <a class="name" href="#">Vidyesh N.K</a>
+  <nav class="menu" aria-label="Sections">
+    <a href="#sakshi">Sakshi</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#working">Working together</a>
+    <a href="#research">Research</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<section id="problem">
-  <div class="wrap">
-    <p class="eyebrow">The problem</p>
-    <h2>Bad sensor data and hidden faults drive unplanned downtime.</h2>
-    <p class="lead">Plant decisions depend on measurements. When a measurement misleads, machines stop for nothing, or real faults go unseen until the equipment has to stop.</p>
-    <div class="grid3">
-      <div class="card"><span class="num">01 · BAD DATA</span><h3>False alarms and needless trips</h3><p>Faulty, stale or inconsistent readings trigger alarms and trips even when the machine is healthy.</p><div class="stat">42%</div><p class="cap">of control and safety malfunctions in the OREDA sample came from sensor failures.</p></div>
-      <div class="card"><span class="num">02 · HIDDEN FAULTS</span><h3>Real problems masked</h3><p>A bad signal can also hide a genuine problem, so it is found only when the equipment stops.</p><div class="stat">323 hrs</div><p class="cap">of production time lost each year by an average large plant (Senseye study).</p></div>
-      <div class="card"><span class="num">03 · BUSINESS LOSS</span><h3>Lost time and money</h3><p>Needless trips, late maintenance and missed faults turn into lost production and cost.</p><div class="stat">₹70L</div><p class="cap">cost of one hour of unplanned downtime for a typical Indian industrial business.</p></div>
-    </div>
-    <div class="chain"><b>BAD SIGNAL</b><i>→</i><b>WRONG DECISION</b><i>→</i><b>NEEDLESS OR MISSED STOPS</b><i>→</i><b>LOST TIME AND MONEY</b></div>
-    <p class="note">Sources: OREDA 1981 to 2009, summarised by France's ARIA (2012); Senseye downtime study of 72 major industrial companies, reported by ISA; ABB Value of Reliability survey (India), 2023. All causes of downtime, not only sensors.</p>
+<div class="intro">
+  <h1>Industrial data you can trust before anyone acts on it.</h1>
+  <p>I build Sakshi, a verification engine for plants. It checks every sensor reading, alarm and AI answer against the plant's physics and its other instruments, and says which ones can be trusted, and why.</p>
+  <div class="actions">
+    <a class="button" href="mailto:vidyesh.niranjan@gmail.com?subject=Sakshi%20for%20our%20plant">Email me about your plant</a>
+    <a href="#evidence">See the evidence</a>
+  </div>
+
+  <figure class="trace" aria-labelledby="trace-caption">
+    <div class="plot"><svg viewBox="-40 -10 1080 345" role="img" aria-label="Hydrogen sensor readings around a trip. One sensor jumps from 0 to 9 percent within ten seconds while two others stay near zero; Sakshi marks the reading as held.">
+      <g class="grid">
+        <line x1="0" x2="1000" y1="280.0" y2="280.0"/>
+        <line x1="0" x2="1000" y1="161.8" y2="161.8"/>
+        <line x1="0" x2="1000" y1="43.6" y2="43.6"/>
+      </g>
+      <text class="axis" x="-8" y="284.0" text-anchor="end">0%</text>
+      <text class="axis" x="-8" y="165.8" text-anchor="end">10%</text>
+      <text class="axis" x="-8" y="47.6" text-anchor="end">20%</text>
+      <path class="steady" d="M10.0,276.5 L26.7,276.5 L43.3,276.5 L60.0,276.5 L76.7,276.5 L93.3,276.5 L110.0,276.5 L126.7,276.5 L143.3,276.5 L160.0,276.5 L176.7,276.5 L193.3,276.5 L210.0,276.5 L226.7,276.5 L243.3,276.5 L260.0,276.5 L276.7,276.5 L293.3,276.5 L310.0,276.5 L326.7,276.5 L343.3,276.5 L360.0,276.5 L376.7,276.5 L393.3,276.5 L410.0,276.5 L426.7,276.5 L443.3,276.5 L460.0,276.5 L476.7,276.5 L493.3,276.5 L510.0,276.5 L526.7,276.5 L543.3,276.5 L560.0,276.5 L576.7,276.5 L593.3,276.5 L610.0,276.5 L626.7,276.5 L643.3,276.5 L660.0,276.5 L676.7,276.5 L693.3,276.5 L710.0,276.5 L726.7,276.5 L743.3,276.5 L760.0,276.5 L776.7,276.5 L793.3,276.5 L810.0,276.5 L826.7,276.5 L843.3,276.5 L860.0,276.5 L876.7,276.5 L893.3,276.5 L910.0,276.5 L926.7,276.5 L943.3,276.5 L960.0,276.5 L976.7,276.5 L993.3,276.5"/>
+      <path class="steady" d="M10.0,280.0 L26.7,280.0 L43.3,280.0 L60.0,280.0 L76.7,280.0 L93.3,280.0 L110.0,280.0 L126.7,280.0 L143.3,280.0 L160.0,280.0 L176.7,280.0 L193.3,280.0 L210.0,280.0 L226.7,280.0 L243.3,280.0 L260.0,280.0 L276.7,280.0 L293.3,280.0 L310.0,280.0 L326.7,280.0 L343.3,280.0 L360.0,280.0 L376.7,280.0 L393.3,280.0 L410.0,280.0 L426.7,280.0 L443.3,280.0 L460.0,280.0 L476.7,280.0 L493.3,280.0 L510.0,280.0 L526.7,280.0 L543.3,280.0 L560.0,280.0 L576.7,280.0 L593.3,280.0 L610.0,280.0 L626.7,280.0 L643.3,280.0 L660.0,280.0 L676.7,280.0 L693.3,280.0 L710.0,280.0 L726.7,280.0 L743.3,280.0 L760.0,280.0 L776.7,280.0 L793.3,280.0 L810.0,280.0 L826.7,280.0 L843.3,280.0 L860.0,280.0 L876.7,280.0 L893.3,280.0 L910.0,280.0 L926.7,280.0 L943.3,280.0 L960.0,280.0 L976.7,280.0 L993.3,280.0"/>
+      <path class="faulty" d="M10.0,280.0 L26.7,280.0 L43.3,280.0 L60.0,280.0 L76.7,280.0 L93.3,280.0 L110.0,280.0 L126.7,280.0 L143.3,280.0 L160.0,280.0 L176.7,280.0 L193.3,280.0 L210.0,280.0 L226.7,280.0 L243.3,280.0 L260.0,280.0 L276.7,280.0 L293.3,280.0 L310.0,280.0 L326.7,280.0 L343.3,280.0 L360.0,280.0 L376.7,280.0 L393.3,280.0 L410.0,280.0 L426.7,280.0 L443.3,280.0 L460.0,266.8 L476.7,173.4 L493.3,120.1 L510.0,83.5 L526.7,59.8 L543.3,47.0 L560.0,74.1 L576.7,127.4 L593.3,139.6 L610.0,90.1 L626.7,119.4 L643.3,110.8 L660.0,92.3 L676.7,124.7 L693.3,193.4 L710.0,209.8 L726.7,221.2 L743.3,222.1 L760.0,222.1 L776.7,222.1 L793.3,220.2 L810.0,216.3 L826.7,218.5 L843.3,216.0 L860.0,213.6 L876.7,176.9 L893.3,203.8 L910.0,210.3 L926.7,210.3 L943.3,210.3 L960.0,210.3 L976.7,257.4 L993.3,280.0"/>
+      <line class="tripline" x1="600.0" x2="600.0" y1="0" y2="280"/>
+      <text class="tripline-label" x="608.0" y="14">Plant trips</text>
+      <text class="axis" x="0" y="310">6 min before</text>
+      <text class="axis" x="600.0" y="310" text-anchor="middle">18:08</text>
+      <text class="axis" x="1000" y="310" text-anchor="end">4 min after</text>
+      <g class="verdict">
+        <line x1="477.0" x2="463.0" y1="173.4" y2="86"/>
+        <circle cx="477.0" cy="173.4" r="7"/>
+        <text x="457.0" y="56" text-anchor="end">Held by Sakshi</text>
+        <text class="small" x="457.0" y="76" text-anchor="end">Jumped 8 points in 10 seconds. The other sensors read 0.3% and 0.0%.</text>
+      </g>
+    </svg></div>
+    <div class="legend"><span class="k-fault">Hydrogen sensor 2</span><span>The other hydrogen sensors</span></div>
+    <figcaption id="trace-caption">9 February 2026, a green hydrogen electrolyser starting up. As current rises, one hydrogen sensor leaps from zero to 19.7% while the sensors beside it stay near zero, and the plant trips. Sakshi holds the reading the moment it jumps. The plant's own log later records the trip as a sensor fault.</figcaption>
+  </figure>
+</div>
+
+<section id="sakshi">
+  <h2>Sakshi</h2>
+  <div class="body">
+    <h3>A witness beside the plant, not another system in it.</h3>
+    <p>Most unplanned stops begin with a measurement someone believed. A sensor drifts, sticks or glitches, and an alarm trips a healthy machine; or a bad reading hides a real fault until the equipment has to stop. Sakshi sits beside the plant's data, reads it without writing anything back, and checks each reading against its own history, the instruments that should agree with it, and what the process can physically do.</p>
+    <p>It never dismisses a reading that could be real. A reading that only disagrees with its neighbours is flagged for the instrument team, not suppressed, because a real local leak can look exactly like that. Every verdict comes with its reason and the readings behind it, and the same data always gives the same verdict.</p>
+    <dl class="parts">
+      <dt>Sakshi Assurance</dt><dd>Can this reading, alarm or report be trusted right now? Faulty instruments are flagged with the reason, and the plant's own configuration is checked for wrong units, limits and idle instruments.</dd>
+      <dt>Sakshi Prognostics</dt><dd>What might happen, and how long might it last? Wear and drift are tracked machine by machine, and a forecast is shown only when its inputs, model and calibration pass.</dd>
+      <dt>Verified AI</dt><dd>An add-on that splits reports, AI answers and shift notes into separate claims and checks each against trusted readings.</dd>
+    </dl>
+    <figure class="screen">
+      <img src="assets/screen-equipment.jpg" alt="Sakshi's equipment screen: an air compressor's discharge temperature marked check required, with the instruction to have the instrument checked before anyone acts on its value" loading="lazy" width="1600" height="944">
+      <figcaption>The equipment screen, on Sakshi's demo plant with simulated data: the plant system is in alarm, and Sakshi says to check the temperature instrument first.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="product" class="muted-bg">
-  <div class="wrap">
-    <p class="eyebrow">The product</p>
-    <h2>Sakshi checks the data before anyone acts on it.</h2>
-    <p class="lead">One engine, two capabilities. It reads the plant's measurements, never writes to them, and says which ones can be trusted, and why.</p>
-    <div class="cap-grid">
-      <div class="cap-card">
-        <span class="tag">CORE · SAKSHI ASSURANCE</span>
-        <h3>Catches bad data before a trip</h3>
-        <p>Can this reading, alarm or report be trusted right now?</p>
-        <ul>
-          <li>Every reading checked as it arrives: against its own history, its neighbours and the process physics</li>
-          <li>Faulty instruments flagged with the reason, sent to the right team</li>
-          <li>A reading that could be a real event is never dismissed</li>
-          <li>The plant's own configuration audited: units, limits, idle instruments</li>
-        </ul>
-      </div>
-      <div class="cap-card">
-        <span class="tag">CORE · SAKSHI PROGNOSTICS</span>
-        <h3>Shows hidden faults weeks early</h3>
-        <p>What might happen, and how long might it last?</p>
-        <ul>
-          <li>Slow wear and drift tracked machine by machine, long before a stop</li>
-          <li>Condition, failure risk and remaining life kept apart, never one blended score</li>
-          <li>A forecast is shown only when its inputs, model version and calibration pass</li>
-          <li>Works with your models, or with a simple one built for your plant</li>
-        </ul>
-      </div>
+<section id="evidence">
+  <h2>Evidence</h2>
+  <div class="body">
+    <h3>Tested on 16.7 months of a hydrogen plant's own data.</h3>
+    <p>The electrolyser had 580 unplanned trips in that time. A sensor alarm set off 73% of them, and those trips cost 30% of the running time lost to stops. One hydrogen sensor was named in 224 trips and kept failing through eleven repairs. Run against the plant's own outage log, Sakshi showed:</p>
+    <div class="figures">
+      <div><b>96%</b><span>of hydrogen trips where the sensor read high: the faulty reading flagged within 15 minutes.</span></div>
+      <div><b>0</b><span>of 10,000 healthy readings doubted.</span></div>
+      <div><b>8–71 days</b><span>of warning before each of the plant's five stack replacements.</span></div>
+      <div><b>95</b><span>logged trips avoidable, about 68 a year, once the verdict feeds the trip logic. At an illustrative ₹10,000 to ₹50,000 a trip, ₹6.8 to 34 lakh a year.</span></div>
     </div>
-    <div class="addon">
-      <div>
-        <span class="tag">ADD-ON · VERIFIED AI</span>
-        <h3>Checks what AI and reports say about the plant</h3>
-        <p>Reports, AI answers and shift notes are split into points and each is checked against trusted readings: supported, contradicted or cannot confirm, with the evidence. Connects to AI tools through an API or MCP connector.</p>
-      </div>
-    </div>
-
-    <div class="shots">
-      <div class="shot"><figure><img src="assets/screen-instruments.jpg" alt="Sakshi Equipment screen: an air compressor's discharge temperature instrument marked check required, with the instruction to have it checked before anyone acts on its value" loading="lazy"></figure>
-        <h3>An instrument caught, with nobody asking</h3><p>The plant system is in alarm; Sakshi sees the reading jumped further than the process can, and says to check the instrument first.</p></div>
-      <div class="shot"><figure><img src="assets/screen-prognostics.jpg" alt="Sakshi Verified Prognostics screen showing condition, failure risk and remaining life, with a degradation chart" loading="lazy"></figure>
-        <h3>Three questions, kept apart</h3><p>Condition now, the risk of failure, and remaining life as a range, each shown only when the evidence earns it.</p></div>
-      <div class="shot"><figure><img src="assets/screen-claims.jpg" alt="Sakshi claim workbench: a statement split into five points, each supported, contradicted or cannot confirm" loading="lazy"></figure>
-        <h3>Every statement, point by point</h3><p>One paragraph becomes separate claims, each with a verdict, a reason and the readings behind it.</p></div>
-    </div>
-    <p class="note">Screens from Sakshi Industrial running on its demo plant with simulated data; prognostics shown on NASA's public engine benchmark.</p>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2>A witness beside your plant, not another system in it.</h2>
-    <div class="steps">
-      <div class="step"><h3>1 · Reads</h3><p>Subscribes to your data feed over MQTT or reads your historian (PI). Read only: it never writes to the plant or its control system.</p></div>
-      <div class="step"><h3>2 · Checks</h3><p>Each reading against its own history, the instruments that should agree with it, and what the process can physically do. Each claim against the readings it rests on.</p></div>
-      <div class="step"><h3>3 · Says</h3><p>Good to use, check required or cannot confirm, with the reason and an evidence receipt. Deterministic: the same data always gives the same verdict.</p></div>
-    </div>
-    <div class="deploy">
-      <div class="card"><h3>Alongside your analytics</h3><p>Checks the data going into your existing models and the answers coming out.</p></div>
-      <div class="card"><h3>On its own</h3><p>No analytics yet? Sakshi becomes your monitoring and early-warning layer.</p></div>
-      <div class="card"><h3>With a model built for you</h3><p>Want predictions but have no model? A simple one is built for your plant, with Sakshi checking it.</p></div>
-    </div>
-    <p class="note">Configured per plant: which instruments check each other, the process's physical rules and its failure history. Runs on premise on the plant network with no internet connection needed, or in your private cloud.</p>
-  </div>
-</section>
-
-<section id="proof" class="muted-bg">
-  <div class="wrap">
-    <p class="eyebrow">Proof</p>
-    <h2>Tested on a real plant's own data.</h2>
-    <div class="case">
-      <span class="tag">CASE STUDY · GREEN HYDROGEN ELECTROLYSER</span>
-      <h3>The same three problems, on real plant data.</h3>
-      <p class="sub">16.7 months of one plant's own data, checked against its own outage log.</p>
-      <div class="rows">
-        <div class="row"><div class="k"><small>01</small>Bad data</div><div class="faced">580 unplanned trips: 73% set off by a sensor alarm, costing 30% of the running time lost to trips. One hydrogen sensor was named in 224 of them.</div><div class="result"><div class="big">96%</div><span>of hydrogen trips: the faulty reading flagged within 15 minutes. 0 of 10,000 healthy readings doubted.</span></div></div>
-        <div class="row"><div class="k"><small>02</small>Hidden faults</div><div class="faced">Electrolyser stacks wore out and had to be replaced 5 times in 16.7 months.</div><div class="result"><div class="big">8–71 days</div><span>of warning before each of 5 stack replacements. A faulty cell connection caught before it raised a false alarm.</span></div></div>
-        <div class="row"><div class="k"><small>03</small>Business loss</div><div class="faced">Each needless trip stops production and stresses the stack. One sensor was replaced or repaired 11 times and kept failing.</div><div class="result"><div class="big">95 trips</div><span>logged trips avoidable, about 68 a year. At ₹10,000 to ₹50,000 per trip*, ₹6.8 to 34 lakh a year.</span></div></div>
-      </div>
-      <p class="note">All figures are measured from the plant's own data and outage log, with trips counted as logged. 96%: 180 of the 188 hydrogen trips in which the named sensor read high. 95: trips where that reading was a glitch at the moment of the trip, avoidable once Sakshi's verdict feeds the trip logic. The stack warning level was set using these 5 stacks. *Cost per trip is illustrative, not the plant's actual figure; the trip count is measured.</p>
-    </div>
-    <div class="more">
-      <div class="card"><span class="tag">CASE STUDY · FACTORY LINE · SIMULATED</span><h3>Monitoring reports, checked against known truth</h3>
-        <ul><li>98% of 4,902 false-alarm reports rejected; no correct report called wrong</li><li>"Machine OK" reports during a real fault: 97% passed unchecked before, 27% with Sakshi</li><li>Fault warnings grouped into incidents: 98.6% near a real fault, against 75.7% by chance</li></ul>
-        <p class="note">A four-machine simulator with 19 sensors and every fault labelled; 35,818 held-out reports.</p></div>
-      <div class="card"><span class="tag amber">ONGOING DEPLOYMENT · ETHANOL DISTILLERY</span><h3>Live plant data, one process unit</h3>
-        <ul><li>1.78 million readings checked; 0.16 false alarms an hour</li><li>Setup errors found: pressure units that did not match their limits, idle instruments, limits below the setpoints in use</li><li>The process's own physics learned, and held every hour</li></ul>
-        <p class="note">With a partner, on the plant's own data feed. No plant fault log yet, so no real fault has been scored.</p></div>
+    <p class="fine">All figures are measured from the plant's own data and outage log, counting trips as logged; the cost per trip is illustrative, the trip count is measured. The stack warning level was set using these five stacks.</p>
+    <div class="also">
+      <p><strong>A factory line, simulated.</strong> On a four-machine simulator where every fault is known, Sakshi rejected 98% of 4,902 false-alarm reports without calling any correct report wrong. "Machine OK" reports written during a real fault had passed unchecked 97% of the time; with Sakshi, 27%.</p>
+      <p><strong>An ethanol distillery, in progress.</strong> On one process unit's live data, with a partner: 1.78 million readings checked at 0.16 false alarms an hour, and errors found in the plant's own setup, including pressure units that did not match their limits and instruments on a column that was not running.</p>
     </div>
   </div>
 </section>
 
-<section id="journey">
-  <div class="wrap">
-    <p class="eyebrow">The journey</p>
-    <h2>From a research paper to an industrial product, in one year.</h2>
-    <p class="lead">The idea never changed: a witness that stands apart, checks every claim against evidence, and says "I cannot confirm this" rather than guess. What it witnesses did.</p>
-    <div class="timeline">
-      <div class="tl"><span class="when">MID 2026</span><h3>The research</h3><p>The Sakshi Protocol: checking what language models claim, and abstaining without evidence. Published with a DOI.</p></div>
-      <div class="tl"><span class="when">OCT 2026</span><h3>Into industry</h3><p>The same principle applied to AI reading machines, tested on a factory line where every fault is known.</p></div>
-      <div class="tl"><span class="when">NOV 2026</span><h3>Durability</h3><p>The research result re-run on a newer model generation: it held, and improved where it was weakest.</p></div>
-      <div class="tl"><span class="when">NOV 2026</span><h3>Real plant data</h3><p>On a hydrogen electrolyser, most trips proved to be sensors misreporting, not machines failing. Sakshi's job became telling the two apart.</p></div>
-      <div class="tl now"><span class="when">DEC 2026</span><h3>Sakshi Industrial</h3><p>A standalone product with two capabilities, Assurance and Prognostics, and a live deployment in progress.</p></div>
+<section id="working">
+  <h2>Working together</h2>
+  <div class="body">
+    <h3>Start with your own history.</h3>
+    <p>Before anything is installed, share a historian export and your outage or maintenance log. Sakshi runs on that history reading by reading, and you see which trips came from faulty readings, which instruments to stop trusting, and what degraded first.</p>
+    <p>From there it can sit alongside your existing analytics, checking the data going in and the answers coming out; run on its own as your monitoring layer; or come with a simple model I build for your plant. It is read only, and runs on premise on the plant network with no internet connection, or in your private cloud.</p>
+  </div>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+  <div class="body">
+    <h3>Where it started: checking what language models claim.</h3>
+    <p>Sakshi began as the Sakshi Protocol, a deterministic layer that tests each claim a language model makes against independent evidence and holds back what it cannot support. On a 500-prompt benchmark, the models caught none of their own fabrications; with Sakshi in place, most were caught, and the result held on a newer model generation.</p>
+    <table>
+      <thead><tr><th>Model</th><th class="num">Caught alone</th><th class="num">Caught with Sakshi</th><th class="num">Accuracy kept</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Sonnet 4.6</td><td class="num">0%</td><td class="num">61–100%</td><td class="num">96%</td></tr>
+        <tr><td>Claude Sonnet 5.5</td><td class="num">0%</td><td class="num">86–100%</td><td class="num">96%</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Range across three hallucination classes, from real entities with unverifiable claims to fabricated entities. Accuracy on genuine prompts with Sakshi in place.</p>
+    <div class="links">
+      <a href="https://doi.org/10.5281/zenodo.20621587">The paper</a>
+      <a href="https://github.com/vidyeshniranjan/sakshi-protocol">The code</a>
+      <a href="https://github.com/vidyeshniranjan/sakshi-protocol/blob/main/results/metrics.json">The raw results</a>
     </div>
   </div>
 </section>
 
-<section id="research" class="muted-bg">
-  <div class="wrap">
-    <div class="research-grid">
-      <div>
-        <p class="eyebrow">The research</p>
-        <h2>The Sakshi Protocol for language models.</h2>
-        <p class="lead">A deterministic layer that checks each claim a language model makes against independent evidence, from outside the model. It accepts, grounds or holds back each claim, and works across large and small models with only a short calibration per model.</p>
-        <div style="overflow-x:auto"><table>
-          <tr><th>Model</th><th>Mode</th><th>Hallucinations caught</th><th>Accuracy, genuine prompts</th></tr>
-          <tr><td>Claude Sonnet 4.6</td><td>Model alone</td><td>0%</td><td>97%</td></tr>
-          <tr><td>Claude Sonnet 4.6</td><td>With Sakshi</td><td class="good">61–100%</td><td>96%</td></tr>
-          <tr><td>Claude Sonnet 5.5</td><td>Model alone</td><td>0%</td><td>96%</td></tr>
-          <tr><td>Claude Sonnet 5.5</td><td>With Sakshi</td><td class="good">86–100%</td><td>96%</td></tr>
-        </table></div>
-        <p class="note">500-prompt benchmark across three classes of hallucination; the range runs from the hardest class (real entities with unverifiable claims) to fabricated entities and niche cases, both caught at 100%.</p>
-        <div class="links-row">
-          <a href="https://doi.org/10.5281/zenodo.20621587">Paper (DOI)</a>
-          <a href="https://github.com/vidyeshniranjan/sakshi-protocol">Code on GitHub</a>
-          <a href="https://github.com/vidyeshniranjan/sakshi-protocol/blob/main/results/metrics.json">Raw results</a>
-        </div>
-      </div>
-      <figure><img src="fig2_hallucination_intervention.png" alt="Hallucinations caught, before and after Sakshi" loading="lazy" style="border:1px solid var(--line);border-radius:12px;background:#fff"></figure>
-    </div>
+<section id="path">
+  <h2>The path so far</h2>
+  <div class="body">
+    <ol class="path">
+      <li><time>Mid 2026</time><span>The Sakshi Protocol published, for language models.</span></li>
+      <li><time>Oct 2026</time><span>The same principle applied to AI reading machines, on a factory line where every fault is known.</span></li>
+      <li><time>Nov 2026</time><span>The research re-run on a newer model generation: it held, and improved where it was weakest.</span></li>
+      <li><time>Nov 2026</time><span>Real plant data: on a hydrogen electrolyser, most trips proved to be sensors misreporting, not machines failing.</span></li>
+      <li><time>Dec 2026</time><span>Sakshi Industrial, with Assurance and Prognostics, and a live deployment under way.</span></li>
+    </ol>
   </div>
 </section>
 
 <section id="about">
-  <div class="wrap about">
-    <div>
-      <p class="eyebrow">About</p>
-      <h2>Vidyesh N.K</h2>
-      <p class="lead">Independent consultant in industrial AI reliability, and the creator of Sakshi.</p>
-    </div>
-    <div>
-      <p>I bring a decade of making systems hold up under real conditions: embedded and automotive systems, software quality, and enterprise delivery for insurance clients in Japan. Sakshi is that same discipline applied to AI and to the data AI depends on.</p>
-      <p>I take an idea from question to running system: the architecture, the evaluation, and the evidence that lets people trust what a system produces. For plants that have no model yet, I also build simple ones, with Sakshi checking them.</p>
-      <div class="creds"><span>Sakshi Protocol, DOI 10.5281/zenodo.20621587</span><span>CSPO</span><span>CSM</span><span>AZ-900</span><span>Japanese, JLPT N3</span><span>Bengaluru, India</span></div>
-    </div>
+  <h2>About</h2>
+  <div class="body">
+    <h3>Vidyesh N.K</h3>
+    <p>I am an independent consultant in industrial AI reliability, based in Bengaluru. For over a decade I have worked on making systems hold up under real conditions: embedded and automotive software, software quality, and enterprise delivery for insurance clients in Japan. Sakshi is that discipline applied to AI and to the data it depends on.</p>
+    <p>I take an idea from a question to a running system: the architecture, the evaluation, and the evidence that lets people trust what it produces. I work in Japanese at JLPT N3, and hold CSPO, CSM and AZ-900 certifications.</p>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <p class="eyebrow">Start with your own history</p>
-    <h2>See what Sakshi would have caught in your plant.</h2>
-    <p class="lead">Before anything is installed, Sakshi runs on your own records and shows you the evidence.</p>
-    <div class="first-step">
-      <div><b>01 · YOU SHARE</b>A historian export or read-only access, and your outage, alarm or maintenance log.</div>
-      <div><b>02 · WE RUN IT</b>Sakshi runs on your history, reading by reading, scored against your own log.</div>
-      <div><b>03 · YOU GET</b>Which trips came from faulty readings, which instruments to stop trusting, and what degraded first.</div>
-    </div>
-    <div class="btns">
-      <a class="btn primary" href="mailto:vidyesh.niranjan@gmail.com?subject=Sakshi%20for%20our%20plant">vidyesh.niranjan@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/vidyesh-niranjan">LinkedIn</a>
-    </div>
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="body">
+    <p>If you run a plant, serve plants as an integrator, or build AI for industry, I would be glad to talk.</p>
+    <a class="contact-line" href="mailto:vidyesh.niranjan@gmail.com">vidyesh.niranjan@gmail.com</a>
+    <div class="links"><a href="https://www.linkedin.com/in/vidyesh-niranjan">LinkedIn</a><a href="https://orcid.org/0009-0007-4186-2925">ORCID</a><a href="https://github.com/vidyeshniranjan">GitHub</a></div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 Vidyesh N.K · Sakshi, साक्षी, the witness</span>
-    <span><a href="https://github.com/vidyeshniranjan/sakshi-protocol">GitHub</a><a href="https://doi.org/10.5281/zenodo.20621587">Paper</a><a href="https://orcid.org/0009-0007-4186-2925">ORCID</a><a href="https://www.linkedin.com/in/vidyesh-niranjan">LinkedIn</a></span>
-  </div>
+  <span>© 2026 Vidyesh N.K. Sakshi (साक्षी) means witness.</span>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/vidyesh-niranjan">LinkedIn</a><a href="https://doi.org/10.5281/zenodo.20621587">Paper</a></nav>
 </footer>
+
+</div>
 </body>
 </html>
