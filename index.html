@@ -86,24 +86,6 @@
   .case .status.live i{background:#c48a1d}
   .case p{color:var(--slate);margin-top:10px;font-size:16px}
 
-  /* research */
-  .research{background:var(--ink);color:#e9edf1}
-  .research h2{color:#fff}
-  .research .lead{color:#b5bec8}
-  .bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:36px;margin-top:56px;align-items:stretch}
-  .side h3{color:#fff;font-size:19px}
-  .side .ctx{color:#9aa5b1;font-size:15px;margin-top:4px}
-  .figs{list-style:none;margin-top:26px;display:grid;gap:22px}
-  .figs li{display:grid;grid-template-columns:168px 1fr;gap:18px;align-items:baseline;border-top:1px solid #2c3642;padding-top:18px}
-  .figs b{white-space:nowrap;font-size:30px;line-height:1;font-weight:700;color:#fff;letter-spacing:-.02em}
-  .figs span{color:#c3cbd4;font-size:16px}
-  .join{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#9aa5b1;font-size:14px;text-align:center;max-width:150px}
-  .join svg{flex:none}
-  .research .fine{color:#8893a0;font-size:14px;margin-top:40px;max-width:80ch}
-  .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-weight:600}
-  .links a{color:#fff;text-decoration:underline;text-decoration-color:#4a5663;text-underline-offset:4px}
-  .links a:hover{text-decoration-color:#fff}
-
   /* cta */
   .cta .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
   .promises{list-style:none;display:grid;gap:18px}
@@ -132,9 +114,6 @@
     .row.flip .text{order:0}
     .steps{grid-template-columns:1fr 1fr;row-gap:36px}
     .cases,.deploy{grid-template-columns:1fr}
-    .bridge{grid-template-columns:1fr}
-    .join{flex-direction:row;max-width:none;justify-content:flex-start;text-align:left}
-    .join svg{transform:rotate(90deg)}
     footer .wrap{grid-template-columns:1fr 1fr}
     footer .wrap > div:first-child{grid-column:1/-1}
   }
@@ -144,7 +123,7 @@
     .top .btn{padding:9px 13px;font-size:14.5px}
     .brand span{display:none}
     .steps{grid-template-columns:1fr}
-    .figs li{grid-template-columns:1fr;gap:6px}
+    
   }
 </style>
 </head>
@@ -157,7 +136,6 @@
       <a href="#how">How it works</a>
       <a href="#suite">The suite</a>
       <a href="#proof">Where it runs</a>
-      <a href="#research">Research</a>
       <a href="#about">About</a>
     </nav>
     <a class="btn" href="#start">Run it on your history</a>
@@ -285,44 +263,6 @@
   </div>
 </section>
 
-<section class="research" id="research">
-  <div class="wrap">
-    <h2>Built on research. Proven on the plant floor.</h2>
-    <p class="lead">Sakshi began as a published research protocol with one idea: an independent witness, outside the system it checks, tests each claim against evidence instead of trusting the system's own confidence. The same principle now runs in plants.</p>
-
-    <div class="bridge">
-      <div class="side">
-        <h3>In the research</h3>
-        <p class="ctx">Language models on a 500-prompt hallucination benchmark</p>
-        <ul class="figs">
-          <li><b>0%</b><span>of their own fabrications caught by the models alone</span></li>
-          <li><b>86–100%</b><span>caught with Sakshi on the newest model generation, up from 61% on the hardest class a generation earlier</span></li>
-          <li><b>96%</b><span>accuracy kept on genuine questions. Reproduced months later, and held on open-source models running fully locally</span></li>
-        </ul>
-      </div>
-      <div class="join" aria-hidden="true">
-        <svg width="44" height="16" viewBox="0 0 44 16"><path d="M0 8h40M33 2l7 6-7 6" stroke="#5f6b78" stroke-width="1.6" fill="none"/></svg>
-        Same principle
-      </div>
-      <div class="side">
-        <h3>On the plant floor</h3>
-        <p class="ctx">A green hydrogen electrolyser, 16.7 months of its own data</p>
-        <ul class="figs">
-          <li><b>96%</b><span>of faulty hydrogen-sensor trips flagged within 15 minutes</span></li>
-          <li><b>0</b><span>of 10,000 healthy readings doubted</span></li>
-          <li><b>8–71 days</b><span>of warning before each of five stack replacements</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="links">
-      <a href="https://doi.org/10.5281/zenodo.20621587">Read the paper</a>
-      <a href="https://github.com/vidyeshniranjan/sakshi-protocol">The code</a>
-      <a href="https://github.com/vidyeshniranjan/sakshi-protocol/blob/main/results/metrics.json">The raw results</a>
-    </div>
-    <p class="fine">Research figures: Claude Sonnet 4.6 and 5.5, ranges across three hallucination classes. Plant figures are measured against the plant's own data and outage log; the stack warning level was set using those five stacks.</p>
-  </div>
-</section>
 
 <section class="cta" id="start">
   <div class="wrap">
@@ -348,7 +288,7 @@
     </div>
     <div>
       <p>I am an independent consultant in industrial AI reliability, based in Bengaluru. For over a decade I have worked on making systems hold up under real conditions: embedded and automotive software, software quality, and enterprise delivery for insurance clients in Japan.</p>
-      <p>Sakshi is that discipline applied to AI and to the data it depends on. I take it from a research question to a running system: the architecture, the evaluation, and the evidence that lets people trust what it produces. I work in Japanese at JLPT N3, and hold CSPO, CSM and AZ-900 certifications.</p>
+      <p>Sakshi is that discipline applied to AI and to the data it depends on. I take it from a question to a running system: the architecture, the evaluation, and the evidence that lets people trust what it produces. I work in Japanese at JLPT N3, and hold CSPO, CSM and AZ-900 certifications.</p>
     </div>
   </div>
 </section>
@@ -365,7 +305,6 @@
         <li><a href="#how">How it works</a></li>
         <li><a href="#suite">The suite</a></li>
         <li><a href="#proof">Where it runs</a></li>
-        <li><a href="#research">Research</a></li>
       </ul>
     </div>
     <div>
