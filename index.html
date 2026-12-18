@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sakshi-Protocol Industrial · Verification for plant data and industrial AI</title>
+<title>Sakshi-Protocol · Verification for plant data and industrial AI</title>
 <meta name="description" content="Sakshi checks every sensor reading, alarm and AI answer against the plant's physics and its other instruments, and says which ones can be trusted, and why.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,18 +76,9 @@
   .deploy h3{font-size:18px}
   .deploy p{color:var(--slate);font-size:16px;margin-top:6px}
 
-  /* proof */
-  .proof{background:var(--mist)}
-  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
-  .case{background:var(--white);border-radius:10px;padding:28px 28px 30px;border:1px solid var(--rule)}
-  .case .status{font-size:14px;font-weight:600;color:var(--slate);display:flex;align-items:center;gap:8px;margin-bottom:18px}
-  .case .status i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
-  .case .status.sim i{background:#8a96a3}
-  .case .status.live i{background:#c48a1d}
-  .case p{color:var(--slate);margin-top:10px;font-size:16px}
-
   /* cta */
   .cta .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+  .cta .note{font-size:15px;color:var(--mute);margin-top:22px;max-width:52ch}
   .promises{list-style:none;display:grid;gap:18px}
   .promises li{border-left:2px solid var(--accent);padding-left:18px}
   .promises b{display:block}
@@ -113,7 +104,7 @@
     .intro .wrap,.row,.cta .wrap,.about .wrap{grid-template-columns:1fr;gap:40px}
     .row.flip .text{order:0}
     .steps{grid-template-columns:1fr 1fr;row-gap:36px}
-    .cases,.deploy{grid-template-columns:1fr}
+    .deploy{grid-template-columns:1fr}
     footer .wrap{grid-template-columns:1fr 1fr}
     footer .wrap > div:first-child{grid-column:1/-1}
   }
@@ -131,14 +122,13 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Sakshi <span>Industrial</span></a>
+    <a class="brand" href="#">Sakshi-Protocol</a>
     <nav class="menu" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#suite">The suite</a>
-      <a href="#proof">Where it runs</a>
       <a href="#about">About</a>
     </nav>
-    <a class="btn" href="#start">Run it on your history</a>
+    <a class="btn" href="#start">Try it on your data</a>
   </div>
 </header>
 
@@ -154,7 +144,7 @@
         <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#e4f1ee"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#12715f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Every verdict backed by the readings behind it</li>
       </ul>
       <div class="actions">
-        <a class="btn" href="#start">Run it on your history</a>
+        <a class="btn" href="#start">Try it on your data</a>
         <a class="btn ghost" href="#how">See how it works</a>
       </div>
     </div>
@@ -168,12 +158,12 @@
 <section class="how" id="how">
   <div class="wrap">
     <h2>From a raw reading to a verdict you can act on.</h2>
-    <p class="lead">Sakshi sits beside the plant's systems, not inside them. Every reading goes through the same four steps, and the same data always gives the same verdict.</p>
+    <p class="lead">Sakshi sits beside the plant's systems, not inside them. It works on live data as it arrives and on past records alike, and the same data always gives the same verdict.</p>
     <ol class="steps">
-      <li><h3>Read</h3><p>Connects to your historian or MQTT feed, read only. History is kept exactly as it arrived.</p></li>
-      <li><h3>Check</h3><p>Tests each reading against its own history, the instruments that should agree with it, and what the process can physically do.</p></li>
-      <li><h3>Explain</h3><p>Gives a verdict with its reason and the readings behind it, and tells the right team what to check first.</p></li>
-      <li><h3>Forecast</h3><p>Shows wear, failure risk and remaining life, but only when the evidence supports a forecast.</p></li>
+      <li><h3>Read</h3><p>Connects to live feeds over MQTT, your historian or exported records, read only. Every reading is kept exactly as it arrived.</p></li>
+      <li><h3>Check</h3><p>Evaluates each reading as it arrives against its own behaviour, neighbouring sensors, operating limits and what the process can physically do.</p></li>
+      <li><h3>Explain</h3><p>Names the instrument or machine that needs attention, gives the reason and the readings behind it, and directs the right team to check before anyone acts.</p></li>
+      <li><h3>Forecast</h3><p>Tracks wear and drift machine by machine, and shows failure risk and remaining life only when the evidence supports them.</p></li>
     </ol>
   </div>
 </section>
@@ -239,43 +229,21 @@
   </div>
 </section>
 
-<section class="proof" id="proof">
-  <div class="wrap">
-    <h2>Configured for each plant, on the same engine.</h2>
-    <p class="lead">Sakshi learns how each site's instruments and process behave. Its rules stay fixed and auditable.</p>
-    <div class="cases">
-      <article class="case">
-        <div class="status"><i></i>Real plant data</div>
-        <h3>Green hydrogen electrolyser</h3>
-        <p>Hundreds of cells checked against each other, and four hydrogen sensors against one another. Most of the plant's trips turned out to be sensors misreporting, not equipment failing.</p>
-      </article>
-      <article class="case">
-        <div class="status sim"><i></i>Simulated, every fault known</div>
-        <h3>Multi-machine factory line</h3>
-        <p>Separate machines, each with its own limits. Monitoring reports checked point by point, and early fault warnings scored against the simulator's hidden fault record.</p>
-      </article>
-      <article class="case">
-        <div class="status live"><i></i>In progress, with a partner</div>
-        <h3>Ethanol distillery</h3>
-        <p>Running on live process data and checked against the process's own physics. Its setup check has already found units, idle tags and limits that did not match the plant.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
 
 <section class="cta" id="start">
   <div class="wrap">
     <div>
-      <h2>See it run on your own plant's history.</h2>
-      <p class="lead">Share a historian export and your outage or maintenance log. You see which trips came from faulty readings, which instruments to stop trusting, and what degraded first.</p>
+      <h2>See it run on your own plant's data.</h2>
+      <p class="lead">Share whatever you can: a historian export, a snapshot of live data, alarm, trip or maintenance records. You see which alarms came from faulty readings, which instruments to stop trusting, and what is wearing first.</p>
       <div class="actions">
-        <a class="btn" href="mailto:vidyesh.niranjan@gmail.com?subject=Sakshi%20on%20our%20plant%20history">Email me about your plant</a>
+        <a class="btn" href="mailto:vidyesh.niranjan@gmail.com?subject=Sakshi-Protocol%20on%20our%20plant%20data">Email me about your plant</a>
       </div>
+      <p class="note">Case studies from a green hydrogen plant and a multi-machine factory line, and a deployment under way at an ethanol distillery, are available on request.</p>
     </div>
     <ul class="promises">
       <li><b>Nothing installed.</b><span>No change to operations while the study runs.</span></li>
-      <li><b>Scored against your own log.</b><span>The method is fixed before your records are checked.</span></li>
+      <li><b>Scored against your own records.</b><span>The method is fixed before your records are checked.</span></li>
       <li><b>Yours to keep.</b><span>Every finding comes with the readings behind it.</span></li>
     </ul>
   </div>
@@ -284,11 +252,11 @@
 <section class="about" id="about">
   <div class="wrap">
     <div>
-      <h2>Built by Vidyesh N.K</h2>
+      <h2>About me</h2>
     </div>
     <div>
-      <p>I am an independent consultant in industrial AI reliability, based in Bengaluru. For over a decade I have worked on making systems hold up under real conditions: embedded and automotive software, software quality, and enterprise delivery for insurance clients in Japan.</p>
-      <p>Sakshi is that discipline applied to AI and to the data it depends on. I take it from a question to a running system: the architecture, the evaluation, and the evidence that lets people trust what it produces. I work in Japanese at JLPT N3, and hold CSPO, CSM and AZ-900 certifications.</p>
+      <p>I am Vidyesh N.K, an independent consultant working in industrial AI, based in Bengaluru, India. For over a decade I have worked on making systems hold up under real conditions: embedded and automotive software, software quality, and enterprise delivery.</p>
+      <p>The Sakshi-Protocol is that discipline applied to AI and to the data it depends on. I take it from a question to a running system: the architecture, the evaluation, and the evidence that lets people trust what it produces. I also work closely with clients worldwide, particularly in Japan.</p>
     </div>
   </div>
 </section>
@@ -297,14 +265,13 @@
 <footer>
   <div class="wrap">
     <div>
-      <a class="brand" href="#">Sakshi <span>Industrial</span></a>
+      <a class="brand" href="#">Sakshi-Protocol</a>
       <p style="margin-top:10px;max-width:40ch">Verification for plant data and industrial AI. Sakshi (साक्षी) means witness.</p>
     </div>
     <div>
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#suite">The suite</a></li>
-        <li><a href="#proof">Where it runs</a></li>
       </ul>
     </div>
     <div>
